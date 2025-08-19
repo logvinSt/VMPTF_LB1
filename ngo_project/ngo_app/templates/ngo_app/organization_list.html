@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Громадські організації</title>
+</head>
+<body>
+    <h1>Громадські організації</h1>
+    {% for org in organizations %}
+        <h2>{{ org.name }}</h2>
+        <p>Кількість волонтерів: {{ org.volunteers_count }}</p>
+
+        <h3>Ресурси:</h3>
+        <ul>
+            {% for res in org.resources.all %}
+                <li>{{ res.name }}: {{ res.quantity }}</li>
+            {% empty %}
+                <li>Ресурсів немає</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Проекти:</h3>
+        <ul>
+            {% for proj in org.projects.all %}
+                <li>{{ proj.name }} - {{ proj.description }}</li>
+            {% empty %}
+                <li>Проектів немає</li>
+            {% endfor %}
+        </ul>
+        <hr>
+    {% empty %}
+        <p>Громадських організацій немає</p>
+    {% endfor %}
+</body>
+</html>
